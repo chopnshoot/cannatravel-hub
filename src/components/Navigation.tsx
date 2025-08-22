@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
-import { Leaf, Menu, X, User, LogOut, Search } from 'lucide-react';
+import { Leaf, Menu, X, User, LogOut, Search, ChevronDown } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 import GlobalSearch from '@/components/GlobalSearch';
+import { KUSHSAVVY_TAXONOMY } from '@/config/taxonomy';
 
 const Navigation = () => {
   const { user, signOut } = useAuth();
@@ -49,30 +58,68 @@ const Navigation = () => {
               />
             </div>
             
-            <Link
-              to="/"
-              className="text-foreground hover:text-primary transition-colors duration-200"
-            >
-              Home
-            </Link>
-            <Link
-              to="/dispensaries"
-              className="text-foreground hover:text-primary transition-colors duration-200"
-            >
-              Dispensaries
-            </Link>
-            <Link
-              to="/destinations"
-              className="text-foreground hover:text-primary transition-colors duration-200"
-            >
-              Destinations
-            </Link>
-            <Link
-              to="/experiences"
-              className="text-foreground hover:text-primary transition-colors duration-200"
-            >
-              Experiences
-            </Link>
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Link
+                    to="/"
+                    className="text-foreground hover:text-primary transition-colors duration-200 px-3 py-2"
+                  >
+                    Home
+                  </Link>
+                </NavigationMenuItem>
+
+                {KUSHSAVVY_TAXONOMY.map((category) => (
+                  <NavigationMenuItem key={category.slug}>
+                    <NavigationMenuTrigger className="text-foreground hover:text-primary">
+                      {category.label}
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <div className="w-96 p-4">
+                        <div className="mb-3">
+                          <h4 className="text-sm font-medium text-foreground mb-1">
+                            {category.label}
+                          </h4>
+                          <p className="text-xs text-muted-foreground">
+                            {category.description}
+                          </p>
+                        </div>
+                        <div className="grid gap-2">
+                          <NavigationMenuLink asChild>
+                            <Link
+                              to={category.path}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">
+                                All {category.label}
+                              </div>
+                              <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                Browse all {category.label.toLowerCase()}
+                              </p>
+                            </Link>
+                          </NavigationMenuLink>
+                          {category.subcategories?.map((sub, index) => (
+                            <NavigationMenuLink key={sub.slug} asChild>
+                              <Link
+                                to={sub.path}
+                                className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                              >
+                                <div className="text-sm font-medium leading-none">
+                                  {sub.label}
+                                </div>
+                                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                  {sub.description}
+                                </p>
+                              </Link>
+                            </NavigationMenuLink>
+                          ))}
+                        </div>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
             
             {user ? (
               <>
@@ -152,27 +199,28 @@ const Navigation = () => {
               >
                 Home
               </Link>
-              <Link
-                to="/dispensaries"
-                className="block px-3 py-2 text-foreground hover:text-primary transition-colors duration-200"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Dispensaries
-              </Link>
-              <Link
-                to="/destinations"
-                className="block px-3 py-2 text-foreground hover:text-primary transition-colors duration-200"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Destinations
-              </Link>
-              <Link
-                to="/experiences"
-                className="block px-3 py-2 text-foreground hover:text-primary transition-colors duration-200"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Experiences
-              </Link>
+              
+              {KUSHSAVVY_TAXONOMY.map((category) => (
+                <div key={category.slug} className="space-y-1">
+                  <Link
+                    to={category.path}
+                    className="block px-3 py-2 text-foreground hover:text-primary transition-colors duration-200 font-medium"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {category.label}
+                  </Link>
+                  {category.subcategories?.map((sub) => (
+                    <Link
+                      key={sub.slug}
+                      to={sub.path}
+                      className="block px-6 py-1 text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              ))}
               
               {user ? (
                 <>
