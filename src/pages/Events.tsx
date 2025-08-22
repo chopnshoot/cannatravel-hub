@@ -1,18 +1,20 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import Navigation from '@/components/Navigation';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { MapPin, Calendar, Clock, Users, Ticket, Search, Filter, Music } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { MapPin, Calendar, Clock, Users, Search, Filter, Ticket } from 'lucide-react';
+import Navigation from '@/components/Navigation';
+import { supabase } from '@/integrations/supabase/client';
 
+// Event interface for type safety
 interface Event {
   id: string;
   name: string;
-  type: 'festival' | 'nightlife' | 'comedy' | 'industry';
+  type: string;
   location: string;
   city: string;
   country: string;
@@ -26,6 +28,7 @@ interface Event {
   capacity: number;
   tickets_available: boolean;
   tags: string[];
+  source_url?: string;
 }
 
 const Events = () => {
@@ -43,84 +46,44 @@ const Events = () => {
   const fetchEvents = async () => {
     try {
       setLoading(true);
-      // Mock data for now - replace with actual Supabase query
-      const mockEvents: Event[] = [
-        {
-          id: '1',
-          name: 'Cannabis Cup 2025',
-          type: 'festival',
-          location: 'Golden Gate Park',
-          city: 'San Francisco',
-          country: 'USA',
-          date: '2025-04-20',
-          time: '10:00 AM',
-          price: 75,
-          currency: 'USD',
-          image_url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800',
-          description: 'The premier cannabis festival featuring competitions, live music, and vendors',
-          organizer: 'High Times',
-          capacity: 10000,
-          tickets_available: true,
-          tags: ['Competition', 'Live Music', 'Vendors', 'Food']
-        },
-        {
-          id: '2',
-          name: 'Elevated Comedy Night',
-          type: 'comedy',
-          location: 'The Comedy Store',
-          city: 'Los Angeles',
-          country: 'USA',
-          date: '2025-03-15',
-          time: '8:00 PM',
-          price: 35,
-          currency: 'USD',
-          image_url: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?w=800',
-          description: 'Cannabis-themed comedy show featuring top stand-up comedians',
-          organizer: 'Stoned Comedy',
-          capacity: 200,
-          tickets_available: true,
-          tags: ['Comedy', 'Stand-up', 'Cannabis Friendly', 'Adult Only']
-        },
-        {
-          id: '3',
-          name: 'MJBizCon 2025',
-          type: 'industry',
-          location: 'Las Vegas Convention Center',
-          city: 'Las Vegas',
-          country: 'USA',
-          date: '2025-05-10',
-          time: '9:00 AM',
-          price: 350,
-          currency: 'USD',
-          image_url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
-          description: 'The largest cannabis business conference and expo in North America',
-          organizer: 'MJBiz',
-          capacity: 25000,
-          tickets_available: true,
-          tags: ['Business', 'Networking', 'Education', 'Expo']
-        },
-        {
-          id: '4',
-          name: 'Green Beats Festival',
-          type: 'nightlife',
-          location: 'Red Rocks Amphitheatre',
-          city: 'Denver',
-          country: 'USA',
-          date: '2025-06-21',
-          time: '6:00 PM',
-          price: 120,
-          currency: 'USD',
-          image_url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800',
-          description: 'Electronic music festival with cannabis consumption areas',
-          organizer: 'Green Events',
-          capacity: 8000,
-          tickets_available: true,
-          tags: ['Electronic Music', 'Outdoor', 'Cannabis Friendly', 'Dancing']
-        }
-      ];
-      setEvents(mockEvents);
+      // Fetch events from Supabase
+      const { data: eventsData, error } = await supabase
+        .from('events')
+        .select('*')
+        .order('starts_at', { ascending: true });
+
+      if (error) throw error;
+
+      // Transform Supabase data to match component interface
+      const transformedEvents: Event[] = (eventsData || []).map(event => ({
+        id: event.id.toString(),
+        name: event.title,
+        type: event.event_type || 'other',
+        location: event.address || 'Location TBD',
+        city: event.address?.split(',')[1]?.trim() || 'Unknown',
+        country: 'USA', // Default for now
+        date: new Date(event.starts_at).toISOString().split('T')[0],
+        time: new Date(event.starts_at).toLocaleTimeString('en-US', { 
+          hour: 'numeric', 
+          minute: '2-digit',
+          hour12: true 
+        }),
+        price: event.price_amount ? Number(event.price_amount) : 0,
+        currency: 'USD',
+        image_url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800', // Default image
+        description: `Event at ${event.address || 'venue TBD'}`,
+        organizer: 'Event Organizer',
+        capacity: 1000, // Default capacity
+        tickets_available: true,
+        tags: event.event_type ? [event.event_type] : ['Event'],
+        source_url: event.source_url
+      }));
+
+      setEvents(transformedEvents);
     } catch (error) {
       console.error('Error fetching events:', error);
+      // Fallback to empty array on error
+      setEvents([]);
     } finally {
       setLoading(false);
     }
@@ -350,13 +313,22 @@ const Events = () => {
 
                   <div className="flex justify-between items-center">
                     <div className="text-lg font-bold text-foreground">
-                      ${event.price}
+                      {event.price > 0 ? `$${event.price}` : 'Free'}
                     </div>
-                    <Button asChild>
-                      <Link to={`/events/${event.id}`}>
-                        View Event
-                      </Link>
-                    </Button>
+                    {event.source_url ? (
+                      <Button 
+                        onClick={() => {
+                          const urlWithUTM = `${event.source_url}?utm_source=cannatrips&utm_medium=referral&utm_campaign=events_list`;
+                          window.open(urlWithUTM, '_blank', 'noopener,noreferrer');
+                        }}
+                      >
+                        Get Tickets
+                      </Button>
+                    ) : (
+                      <Button disabled title="Ticket link unavailable">
+                        Tickets Unavailable
+                      </Button>
+                    )}
                   </div>
                 </CardHeader>
               </Card>

@@ -744,10 +744,31 @@ const ExperienceDetail = () => {
                       </div>
                     </div>
 
-                    {/* Check Availability Button */}
-                    <Button className="w-full bg-success hover:bg-success/90 text-white">
-                      Check Availability
-                    </Button>
+                    {/* Book on Vendor Site Button */}
+                    {experience.booking_url ? (
+                      <Button 
+                        className="w-full bg-success hover:bg-success/90 text-white"
+                        onClick={() => {
+                          const urlWithUTM = `${experience.booking_url}?utm_source=cannatrips&utm_medium=referral&utm_campaign=experience_detail`;
+                          window.open(urlWithUTM, '_blank', 'noopener,noreferrer');
+                        }}
+                      >
+                        Book on Vendor Site
+                      </Button>
+                    ) : (
+                      <Button 
+                        className="w-full" 
+                        disabled 
+                        title="Booking link unavailable"
+                      >
+                        Booking Unavailable
+                      </Button>
+                    )}
+
+                    {/* Partner Site Notice */}
+                    <div className="text-center text-sm text-muted-foreground">
+                      You'll complete your booking on our partner's site
+                    </div>
 
                     {/* Benefits */}
                     <div className="space-y-2 text-sm">
@@ -859,9 +880,21 @@ const ExperienceDetail = () => {
               <div className="text-lg font-bold">{formatPrice(experience.price_from || experience.price)} per person</div>
               <div className="text-sm text-muted-foreground">Lowest Price Guarantee</div>
             </div>
-                            <Button className="bg-success hover:bg-success/90">
-                              Check Availability
-                            </Button>
+            {experience.booking_url ? (
+              <Button 
+                className="bg-success hover:bg-success/90"
+                onClick={() => {
+                  const urlWithUTM = `${experience.booking_url}?utm_source=cannatrips&utm_medium=referral&utm_campaign=experience_detail`;
+                  window.open(urlWithUTM, '_blank', 'noopener,noreferrer');
+                }}
+              >
+                Book on Vendor Site
+              </Button>
+            ) : (
+              <Button disabled title="Booking link unavailable">
+                Booking Unavailable
+              </Button>
+            )}
           </div>
         </div>
       </div>
