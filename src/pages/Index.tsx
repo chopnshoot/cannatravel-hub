@@ -77,8 +77,8 @@ const Index = () => {
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             <Link to="/experiences">
               <Button
-                variant="default"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 animate-fade-in"
+                variant="chip-active"
+                className="transition-all duration-200 animate-fade-in"
               >
                 <Compass className="h-4 w-4 mr-2" />
                 Experiences
@@ -86,8 +86,8 @@ const Index = () => {
             </Link>
             <Link to="/events">
               <Button
-                variant="default"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 animate-fade-in"
+                variant="chip-active"
+                className="transition-all duration-200 animate-fade-in"
               >
                 <Calendar className="h-4 w-4 mr-2" />
                 Events
@@ -98,7 +98,7 @@ const Index = () => {
               return (
                 <Link key={category.slug} to={category.path}>
                   <Button
-                    variant="outline"
+                    variant="chip"
                     className="hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 animate-fade-in"
                   >
                     <Icon className="h-4 w-4 mr-2" />
