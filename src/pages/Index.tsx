@@ -75,7 +75,7 @@ const Index = () => {
             <img 
               src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
               alt="Kush Savvy" 
-              className="h-16 md:h-20 w-auto"
+              className="h-32 md:h-40 w-auto"
             />
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">

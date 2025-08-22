@@ -30,7 +30,7 @@ const Navigation = () => {
             <img 
               src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
               alt="Kush Savvy" 
-              className="h-10 w-auto"
+              className="h-20 w-auto"
             />
           </Link>
 

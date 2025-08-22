@@ -57,7 +57,7 @@ const Auth = () => {
             <img 
               src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
               alt="Kush Savvy" 
-              className="h-12 w-auto"
+              className="h-24 w-auto"
             />
           </div>
           <h1 className="text-2xl font-semibold text-foreground">Welcome back</h1>
