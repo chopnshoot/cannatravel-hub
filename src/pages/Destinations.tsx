@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import Navigation from '@/components/Navigation';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { MapPin, Search } from 'lucide-react';
+import AdvancedFilters, { FilterOptions } from '@/components/AdvancedFilters';
+import { Search, MapPin, Star, X, Filter } from 'lucide-react';
 
 interface Destination {
   id: number;
@@ -18,9 +21,18 @@ interface Destination {
 }
 
 const Destinations = () => {
+  const { toast } = useToast();
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [filters, setFilters] = useState<FilterOptions>({
+    priceRange: [0, 1000],
+    location: '',
+    category: '',
+    rating: 0,
+    features: [],
+    sortBy: 'relevance'
+  });
 
   useEffect(() => {
     fetchDestinations();
@@ -28,25 +40,65 @@ const Destinations = () => {
 
   const fetchDestinations = async () => {
     try {
+      setLoading(true);
       const { data, error } = await supabase
         .from('destinations')
         .select('*')
         .order('name');
 
       if (error) throw error;
-      if (data) setDestinations(data);
+      setDestinations(data || []);
     } catch (error) {
       console.error('Error fetching destinations:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load destinations",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  const filteredDestinations = destinations.filter(dest => 
-    dest.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    dest.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (dest.description && dest.description.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  // Filtering and sorting logic
+  const filteredDestinations = destinations.filter((destination) => {
+    const matchesSearch = searchQuery === '' || 
+      destination.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      destination.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      destination.description?.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesLocation = filters.location === '' || 
+      destination.country === filters.location;
+
+    const matchesCategory = filters.category === '' || 
+      destination.legal_status === filters.category;
+
+    return matchesSearch && matchesLocation && matchesCategory;
+  }).sort((a, b) => {
+    switch (filters.sortBy) {
+      case 'name':
+        return a.name.localeCompare(b.name);
+      case 'country':
+        return a.country.localeCompare(b.country);
+      default:
+        return 0;
+    }
+  });
+
+  const countries = [...new Set(destinations.map(dest => dest.country).filter(Boolean))];
+  const legalStatuses = [...new Set(destinations.map(dest => dest.legal_status).filter(Boolean))];
+
+  const clearFilters = () => {
+    setFilters({
+      priceRange: [0, 1000],
+      location: '',
+      category: '',
+      rating: 0,
+      features: [],
+      sortBy: 'relevance'
+    });
+    setSearchQuery('');
+  };
 
   const getLegalStatusColor = (status: string) => {
     switch (status) {
@@ -80,27 +132,28 @@ const Destinations = () => {
           </p>
         </div>
 
-        {/* Search */}
-        <div className="max-w-2xl mx-auto mb-8">
+        {/* Search and Filters */}
+        <div className="space-y-4 mb-8">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search destinations by name, country, or description..."
+              type="text"
+              placeholder="Search destinations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-12 bg-card border-border text-card-foreground"
+              className="pl-10"
             />
-            {searchQuery && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                Clear
-              </Button>
-            )}
           </div>
+
+          <AdvancedFilters
+            filters={filters}
+            onFiltersChange={setFilters}
+            onClearFilters={clearFilters}
+            categories={legalStatuses}
+            locations={countries}
+            maxPrice={0}
+            type="destinations"
+          />
         </div>
 
         {/* Results count */}
@@ -130,7 +183,7 @@ const Destinations = () => {
                 Try adjusting your search or clear the search bar to see all destinations.
               </p>
               <Button 
-                onClick={() => setSearchQuery('')}
+                onClick={() => clearFilters()}
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 View All Destinations

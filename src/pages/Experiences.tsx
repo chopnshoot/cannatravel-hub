@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import Navigation from '@/components/Navigation';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Clock, Users, Star, MapPin, Search } from 'lucide-react';
+import AdvancedFilters, { FilterOptions } from '@/components/AdvancedFilters';
+import { Search, MapPin, Star, Clock, Users, Calendar, Filter } from 'lucide-react';
 
 interface Experience {
   id: number;
@@ -29,12 +32,20 @@ interface Destination {
 }
 
 const Experiences = () => {
+  const { toast } = useToast();
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDestination, setSelectedDestination] = useState<string>('all');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [filters, setFilters] = useState<FilterOptions>({
+    priceRange: [0, 1000],
+    location: '',
+    category: '',
+    rating: 0,
+    features: [],
+    sortBy: 'relevance',
+    dateRange: { start: '', end: '' }
+  });
 
   useEffect(() => {
     fetchData();
@@ -42,6 +53,7 @@ const Experiences = () => {
 
   const fetchData = async () => {
     try {
+      setLoading(true);
       const [experiencesResult, destinationsResult] = await Promise.all([
         supabase.from('experiences').select('*'),
         supabase.from('destinations').select('id, name, country')
@@ -55,21 +67,66 @@ const Experiences = () => {
       }
     } catch (error) {
       console.error('Error fetching data:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load experiences",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  const filteredExperiences = experiences.filter(exp => {
-    const matchesSearch = exp.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         (exp.description && exp.description.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesDestination = selectedDestination === 'all' || exp.destination_id.toString() === selectedDestination;
-    const matchesCategory = selectedCategory === 'all' || exp.category === selectedCategory;
-    
-    return matchesSearch && matchesDestination && matchesCategory;
+  // Filtering and sorting logic
+  const filteredExperiences = experiences.filter((experience) => {
+    const matchesSearch = searchQuery === '' || 
+      experience.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      experience.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      experience.category?.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesLocation = filters.location === '' || 
+      experience.destination_id?.toString() === filters.location;
+
+    const matchesCategory = filters.category === '' || 
+      experience.category === filters.category;
+
+    const matchesPrice = !experience.price || 
+      (experience.price >= filters.priceRange[0] && experience.price <= filters.priceRange[1]);
+
+    const matchesRating = filters.rating === 0 || 
+      (experience.rating && experience.rating >= filters.rating);
+
+    return matchesSearch && matchesLocation && matchesCategory && matchesPrice && matchesRating;
+  }).sort((a, b) => {
+    switch (filters.sortBy) {
+      case 'rating':
+        return (b.rating || 0) - (a.rating || 0);
+      case 'price_low':
+        return (a.price || 0) - (b.price || 0);
+      case 'price_high':
+        return (b.price || 0) - (a.price || 0);
+      case 'name':
+        return a.title.localeCompare(b.title);
+      default:
+        return 0;
+    }
   });
 
   const categories = [...new Set(experiences.map(exp => exp.category).filter(Boolean))];
+  const locations = destinations.map(dest => ({ value: dest.id.toString(), label: `${dest.name}, ${dest.country}` }));
+
+  const clearFilters = () => {
+    setFilters({
+      priceRange: [0, 1000],
+      location: '',
+      category: '',
+      rating: 0,
+      features: [],
+      sortBy: 'relevance',
+      dateRange: { start: '', end: '' }
+    });
+    setSearchQuery('');
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -86,59 +143,29 @@ const Experiences = () => {
           </p>
         </div>
 
-        {/* Filters */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input
-                placeholder="Search experiences..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 bg-input border-border"
-              />
-            </div>
-            
-            <Select value={selectedDestination} onValueChange={setSelectedDestination}>
-              <SelectTrigger className="bg-input border-border">
-                <SelectValue placeholder="All Destinations" />
-              </SelectTrigger>
-              <SelectContent className="bg-popover border-border">
-                <SelectItem value="all">All Destinations</SelectItem>
-                {destinations.map(dest => (
-                  <SelectItem key={dest.id} value={dest.id.toString()}>
-                    {dest.name}, {dest.country}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-              <SelectTrigger className="bg-input border-border">
-                <SelectValue placeholder="All Categories" />
-              </SelectTrigger>
-              <SelectContent className="bg-popover border-border">
-                <SelectItem value="all">All Categories</SelectItem>
-                {categories.map(category => (
-                  <SelectItem key={category} value={category}>
-                    {category?.charAt(0).toUpperCase() + category?.slice(1)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Button 
-              variant="outline" 
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedDestination('all');
-                setSelectedCategory('all');
-              }}
-              className="border-border text-foreground hover:bg-muted"
-            >
-              Clear Filters
-            </Button>
+        {/* Search and Filters */}
+        <div className="space-y-4 mb-8">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search experiences..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
           </div>
+
+          <AdvancedFilters
+            filters={filters}
+            onFiltersChange={setFilters}
+            onClearFilters={clearFilters}
+            categories={categories}
+            locations={locations.map(loc => loc.label)}
+            maxPrice={1000}
+            showDateFilter={true}
+            type="experiences"
+          />
         </div>
 
         {/* Results count */}
@@ -168,9 +195,7 @@ const Experiences = () => {
               </p>
               <Button 
                 onClick={() => {
-                  setSearchQuery('');
-                  setSelectedDestination('all');
-                  setSelectedCategory('all');
+                  clearFilters();
                 }}
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
