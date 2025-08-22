@@ -14,6 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          booking_date: string
+          booking_reference: string
+          created_at: string
+          experience_date: string | null
+          experience_id: number
+          guest_count: number
+          id: number
+          status: string
+          stripe_session_id: string | null
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          booking_date?: string
+          booking_reference: string
+          created_at?: string
+          experience_date?: string | null
+          experience_id: number
+          guest_count?: number
+          id?: number
+          status?: string
+          stripe_session_id?: string | null
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          booking_date?: string
+          booking_reference?: string
+          created_at?: string
+          experience_date?: string | null
+          experience_id?: number
+          guest_count?: number
+          id?: number
+          status?: string
+          stripe_session_id?: string | null
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_experience_id_fkey"
+            columns: ["experience_id"]
+            isOneToOne: false
+            referencedRelation: "experiences"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      destinations: {
+        Row: {
+          country: string
+          created_at: string
+          description: string | null
+          id: number
+          image_url: string | null
+          legal_status: string | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          description?: string | null
+          id?: number
+          image_url?: string | null
+          legal_status?: string | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          description?: string | null
+          id?: number
+          image_url?: string | null
+          legal_status?: string | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           address: string | null
@@ -89,14 +175,20 @@ export type Database = {
           city: string | null
           consumption_friendly: boolean | null
           created_at: string | null
+          description: string | null
+          destination_id: number | null
           duration_minutes: number | null
           id: number
+          image_url: string | null
           lat: number | null
           lng: number | null
+          max_group_size: number | null
           next_available: string | null
+          price: number | null
           price_from: number | null
           price_type: string | null
           provider_place_id: number | null
+          rating: number | null
           schedule: Json | null
           state: string | null
           title: string
@@ -108,14 +200,20 @@ export type Database = {
           city?: string | null
           consumption_friendly?: boolean | null
           created_at?: string | null
+          description?: string | null
+          destination_id?: number | null
           duration_minutes?: number | null
           id?: number
+          image_url?: string | null
           lat?: number | null
           lng?: number | null
+          max_group_size?: number | null
           next_available?: string | null
+          price?: number | null
           price_from?: number | null
           price_type?: string | null
           provider_place_id?: number | null
+          rating?: number | null
           schedule?: Json | null
           state?: string | null
           title: string
@@ -127,20 +225,33 @@ export type Database = {
           city?: string | null
           consumption_friendly?: boolean | null
           created_at?: string | null
+          description?: string | null
+          destination_id?: number | null
           duration_minutes?: number | null
           id?: number
+          image_url?: string | null
           lat?: number | null
           lng?: number | null
+          max_group_size?: number | null
           next_available?: string | null
+          price?: number | null
           price_from?: number | null
           price_type?: string | null
           provider_place_id?: number | null
+          rating?: number | null
           schedule?: Json | null
           state?: string | null
           title?: string
           updated_at?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "experiences_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "experiences_provider_place_id_fkey"
             columns: ["provider_place_id"]
@@ -270,6 +381,36 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          country: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          email: string
+          id: string
+          name?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -355,14 +496,20 @@ export type Database = {
           city: string | null
           consumption_friendly: boolean | null
           created_at: string | null
+          description: string | null
+          destination_id: number | null
           duration_minutes: number | null
           id: number
+          image_url: string | null
           lat: number | null
           lng: number | null
+          max_group_size: number | null
           next_available: string | null
+          price: number | null
           price_from: number | null
           price_type: string | null
           provider_place_id: number | null
+          rating: number | null
           schedule: Json | null
           state: string | null
           title: string
@@ -372,6 +519,10 @@ export type Database = {
       gc_to_sec: {
         Args: { "": number }
         Returns: number
+      }
+      generate_booking_reference: {
+        Args: Record<PropertyKey, never>
+        Returns: string
       }
       latitude: {
         Args: { "": unknown }
