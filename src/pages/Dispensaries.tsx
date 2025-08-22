@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent } from '@/components/ui/card';
@@ -202,94 +203,86 @@ const Dispensaries = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPlaces.map((place) => (
-              <Card key={place.id} className="group cursor-pointer overflow-hidden hover:shadow-xl transition-all duration-300 bg-card border-border h-full">
-                <CardContent className="p-6 h-full flex flex-col">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Badge className={`border-0 ${getSubtypeColor(place.subtype)}`}>
-                          {place.subtype?.charAt(0).toUpperCase() + place.subtype?.slice(1)}
-                        </Badge>
-                        {place.rating && (
-                          <div className="flex items-center gap-1 bg-background/50 px-2 py-1 rounded">
-                            <Star className="h-3 w-3 text-primary fill-primary" />
-                            <span className="text-xs font-medium">{place.rating}</span>
-                            {place.rating_count && (
-                              <span className="text-xs text-muted-foreground">({place.rating_count})</span>
+              <Link key={place.id} to={`/dispensaries/${place.id}`}>
+                <Card className="group cursor-pointer overflow-hidden hover:shadow-xl transition-all duration-300 bg-card border-border h-full">
+                  <CardContent className="p-6 h-full flex flex-col">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className={`border-0 ${getSubtypeColor(place.subtype)}`}>
+                            {place.subtype?.charAt(0).toUpperCase() + place.subtype?.slice(1)}
+                          </Badge>
+                          {place.rating && (
+                            <div className="flex items-center gap-1 bg-background/50 px-2 py-1 rounded">
+                              <Star className="h-3 w-3 text-primary fill-primary" />
+                              <span className="text-xs font-medium">{place.rating}</span>
+                              {place.rating_count && (
+                                <span className="text-xs text-muted-foreground">({place.rating_count})</span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                        <h3 className="text-lg font-bold text-card-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors duration-300">
+                          {place.name}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 space-y-3">
+                      {place.address && (
+                        <div className="flex items-start gap-2">
+                          <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                          <div className="text-sm text-muted-foreground">
+                            <div>{place.address}</div>
+                            {place.city && place.state && (
+                              <div>{place.city}, {place.state} {place.postal_code}</div>
                             )}
                           </div>
-                        )}
-                      </div>
-                      <h3 className="text-lg font-bold text-card-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors duration-300">
-                        {place.name}
-                      </h3>
-                    </div>
-                  </div>
+                        </div>
+                      )}
 
-                  <div className="flex-1 space-y-3">
-                    {place.address && (
-                      <div className="flex items-start gap-2">
-                        <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                        <div className="text-sm text-muted-foreground">
-                          <div>{place.address}</div>
-                          {place.city && place.state && (
-                            <div>{place.city}, {place.state} {place.postal_code}</div>
-                          )}
+                      {place.phone && (
+                        <div className="flex items-center gap-2">
+                          <Phone className="h-4 w-4 text-primary" />
+                          <span className="text-sm text-muted-foreground">
+                            {place.phone}
+                          </span>
+                        </div>
+                      )}
+
+                      {place.website && (
+                        <div className="flex items-center gap-2">
+                          <Globe className="h-4 w-4 text-primary" />
+                          <span className="text-sm text-muted-foreground truncate">
+                            Visit Website
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-4 w-4 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          {formatHours(place.hours)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {place.features && Object.keys(place.features).length > 0 && (
+                      <div className="mt-4 pt-4 border-t border-border">
+                        <div className="flex flex-wrap gap-1">
+                          {Object.entries(place.features).slice(0, 3).map(([key, value]) => (
+                            value && (
+                              <Badge key={key} variant="outline" className="text-xs border-border text-muted-foreground">
+                                {key.replace(/_/g, ' ')}
+                              </Badge>
+                            )
+                          ))}
                         </div>
                       </div>
                     )}
-
-                    {place.phone && (
-                      <div className="flex items-center gap-2">
-                        <Phone className="h-4 w-4 text-primary" />
-                        <a 
-                          href={`tel:${place.phone}`}
-                          className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {place.phone}
-                        </a>
-                      </div>
-                    )}
-
-                    {place.website && (
-                      <div className="flex items-center gap-2">
-                        <Globe className="h-4 w-4 text-primary" />
-                        <a 
-                          href={place.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-muted-foreground hover:text-primary transition-colors truncate"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          Visit Website
-                        </a>
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-primary" />
-                      <span className="text-sm text-muted-foreground">
-                        {formatHours(place.hours)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {place.features && Object.keys(place.features).length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-border">
-                      <div className="flex flex-wrap gap-1">
-                        {Object.entries(place.features).slice(0, 3).map(([key, value]) => (
-                          value && (
-                            <Badge key={key} variant="outline" className="text-xs border-border text-muted-foreground">
-                              {key.replace(/_/g, ' ')}
-                            </Badge>
-                          )
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         )}
