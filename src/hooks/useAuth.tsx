@@ -19,17 +19,70 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Set up auth state listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        setLoading(false);
+  // Auth state cleanup to prevent limbo states
+  const cleanupAuthState = () => {
+    try {
+      localStorage.removeItem('supabase.auth.token');
+      Object.keys(localStorage).forEach((key) => {
+        if (key.startsWith('supabase.auth.') || key.includes('sb-')) {
+          localStorage.removeItem(key);
+        }
+      });
+      if (typeof sessionStorage !== 'undefined') {
+        Object.keys(sessionStorage).forEach((key) => {
+          if (key.startsWith('supabase.auth.') || key.includes('sb-')) {
+            sessionStorage.removeItem(key);
+          }
+        });
       }
-    );
+    } catch {
+      // no-op
+    }
+  };
 
-    // Get initial session
+  // Ensure a matching profile row exists for the signed-in user
+  const ensureProfile = async (u: User) => {
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('id', u.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error('Profile check error', error);
+        return;
+      }
+
+      if (!data) {
+        const { error: insertError } = await supabase.from('profiles').insert({
+          id: u.id,
+          email: u.email ?? '',
+        });
+        if (insertError) {
+          console.error('Profile insert error', insertError);
+        }
+      }
+    } catch (err) {
+      console.error('ensureProfile failed', err);
+    }
+  };
+  useEffect(() => {
+    // Set up auth state listener FIRST, and avoid async callback to prevent deadlocks
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      setLoading(false);
+
+      // Defer any Supabase calls to avoid potential deadlocks
+      if (event === 'SIGNED_IN' && session?.user) {
+        setTimeout(() => {
+          ensureProfile(session.user);
+        }, 0);
+      }
+    });
+
+    // Get initial session AFTER listener is set
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -41,17 +94,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     try {
+      // Clean up any previous auth state and ensure a clean sign-in
+      cleanupAuthState();
+      try {
+        await supabase.auth.signOut({ scope: 'global' });
+      } catch {}
+
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-      
+
       if (error) throw error;
-      
+
       toast({
         title: "Welcome back!",
         description: "Successfully signed in to your account.",
       });
+
+      // Full page refresh to avoid limbo states and ensure clean app state
+      window.location.href = '/';
     } catch (error: any) {
       toast({
         title: "Sign in failed",
@@ -64,6 +126,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = async (email: string, password: string) => {
     try {
+      // Clean up any previous auth state and ensure a clean sign-up
+      cleanupAuthState();
+      try {
+        await supabase.auth.signOut({ scope: 'global' });
+      } catch {}
+
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -90,8 +158,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
+      // Thorough cleanup and global sign-out to prevent limbo states
+      cleanupAuthState();
+      try {
+        await supabase.auth.signOut({ scope: 'global' });
+      } catch {}
       
       toast({
         title: "Signed out",
@@ -103,6 +174,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         description: error.message,
         variant: "destructive",
       });
+    } finally {
+      // Redirect to auth with a full reload
+      window.location.href = '/auth';
     }
   };
 
