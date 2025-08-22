@@ -818,7 +818,7 @@ const ExperienceDetail = () => {
         {/* Bottom Section - Compare Similar Experiences */}
         {similarExperiences.length > 0 && (
           <div className="mt-16">
-            <h3 className="text-2xl font-bold mb-6">Compare Similar Experiences</h3>
+            <h3 className="text-2xl font-bold mb-6 text-foreground">Compare Similar Experiences</h3>
             <Carousel>
               <CarouselContent>
                 {similarExperiences.map((exp) => (
