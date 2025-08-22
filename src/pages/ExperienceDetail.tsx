@@ -713,7 +713,7 @@ const ExperienceDetail = () => {
                        </div>
                     </div>
 
-                    {/* Date & Travelers Selection */}
+                    {/* Date & Travelers Selection - Hidden until native booking is implemented
                     <div className="space-y-3">
                       <div>
                         <label className="text-sm font-medium mb-2 block text-foreground">Date</label>
@@ -736,13 +736,14 @@ const ExperienceDetail = () => {
                         />
                       </div>
                       <div>
-                         <label className="text-sm font-medium mb-2 block text-foreground">Start time</label>
-                         <div className="flex items-center gap-2">
-                           <span className="text-foreground">9:00 AM</span>
-                           <Info className="h-4 w-4 text-muted-foreground" />
-                         </div>
+                        <label className="text-sm font-medium mb-2 block text-foreground">Start time</label>
+                        <div className="flex items-center gap-2">
+                          <span className="text-foreground">9:00 AM</span>
+                          <Info className="h-4 w-4 text-muted-foreground" />
+                        </div>
                       </div>
                     </div>
+                    */}
 
                     {/* Book on Vendor Site Button */}
                     {experience.booking_url ? (
