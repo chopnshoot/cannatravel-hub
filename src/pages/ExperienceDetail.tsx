@@ -536,7 +536,7 @@ const ExperienceDetail = () => {
               {/* Itinerary Tab */}
               <TabsContent value="itinerary" className="mt-6">
                 <div className="space-y-6">
-                  <h3 className="text-xl font-semibold">Your Cannabis Experience Itinerary</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Your Cannabis Experience Itinerary</h3>
                   <p className="text-muted-foreground">
                     Embark on an educational journey through the world of legal cannabis, guided by industry experts who will share their knowledge and passion for this fascinating plant.
                   </p>
