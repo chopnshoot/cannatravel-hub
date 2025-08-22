@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -62,6 +62,12 @@ const Auth = () => {
           </div>
           <h1 className="text-2xl font-semibold text-foreground">Welcome back</h1>
           <p className="text-muted-foreground">Sign in to your account or create a new one</p>
+          <Link 
+            to="/" 
+            className="inline-flex items-center text-sm text-primary hover:text-primary/80 transition-colors"
+          >
+            ← Back to Home
+          </Link>
         </div>
 
         <Card className="bg-card border-border">
