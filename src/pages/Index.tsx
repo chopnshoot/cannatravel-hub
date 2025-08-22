@@ -77,7 +77,7 @@ const Index = () => {
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             <Link to="/experiences">
               <Button
-                variant="chip-active"
+                variant="chip"
                 className="transition-all duration-200 animate-fade-in"
               >
                 <Compass className="h-4 w-4 mr-2" />
@@ -86,7 +86,7 @@ const Index = () => {
             </Link>
             <Link to="/events">
               <Button
-                variant="chip-active"
+                variant="chip"
                 className="transition-all duration-200 animate-fade-in"
               >
                 <Calendar className="h-4 w-4 mr-2" />
