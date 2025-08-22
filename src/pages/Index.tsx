@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
-import { Search, MapPin, Star, Clock, Users } from 'lucide-react';
+import { MapPin, Star, Clock, Users, Compass, Calendar } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
 interface Destination {
@@ -32,7 +31,6 @@ interface Experience {
 const Index = () => {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [featuredExperiences, setFeaturedExperiences] = useState<Experience[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -59,10 +57,6 @@ const Index = () => {
     fetchData();
   }, []);
 
-  const handleSearch = () => {
-    // TODO: Implement search functionality
-    console.log('Searching for:', searchQuery);
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -80,25 +74,27 @@ const Index = () => {
             to Colorado dispensary tours, find your perfect cannabis travel adventure.
           </p>
           
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto mb-12">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
-                <Input
-                  placeholder="Search destinations, experiences..."
-                  className="pl-10 h-12 bg-card border-border text-card-foreground"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
+          {/* Call to Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Link to="/destinations">
               <Button 
-                onClick={handleSearch}
-                className="h-12 px-8 bg-primary text-primary-foreground hover:bg-primary/90"
+                size="lg" 
+                className="bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto"
               >
-                Search
+                <Compass className="h-5 w-5 mr-2" />
+                Browse Destinations
               </Button>
-            </div>
+            </Link>
+            <Link to="/experiences">
+              <Button 
+                variant="outline" 
+                size="lg"
+                className="border-border text-foreground hover:bg-muted w-full sm:w-auto"
+              >
+                <Calendar className="h-5 w-5 mr-2" />
+                Find Experiences
+              </Button>
+            </Link>
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
@@ -261,19 +257,25 @@ const Index = () => {
             Join thousands of travelers discovering amazing cannabis experiences worldwide
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              Explore Destinations
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-border text-foreground hover:bg-muted"
-            >
-              Browse Experiences
-            </Button>
+            <Link to="/destinations">
+              <Button 
+                size="lg" 
+                className="bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto"
+              >
+                <Compass className="h-5 w-5 mr-2" />
+                Explore Destinations
+              </Button>
+            </Link>
+            <Link to="/experiences">
+              <Button 
+                variant="outline" 
+                size="lg"
+                className="border-border text-foreground hover:bg-muted w-full sm:w-auto"
+              >
+                <Calendar className="h-5 w-5 mr-2" />
+                Browse Experiences
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
