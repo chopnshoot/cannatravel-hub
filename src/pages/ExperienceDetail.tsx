@@ -398,7 +398,7 @@ const ExperienceDetail = () => {
               <TabsContent value="overview" className="mt-6">
                 <div className="space-y-6">
                   <div>
-                    <p className="text-lg leading-relaxed mb-4">
+                    <p className="text-lg leading-relaxed mb-4 text-foreground">
                       {experience.description || "Discover the world of cannabis through this immersive, educational experience. Join our expert guides as we take you on a journey through the legal cannabis industry, from cultivation to consumption."}
                     </p>
                     <p className="text-muted-foreground leading-relaxed">
@@ -407,7 +407,7 @@ const ExperienceDetail = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-semibold mb-4">Why Travelers Choose This Experience</h3>
+                    <h3 className="text-xl font-semibold mb-4 text-foreground">Why Travelers Choose This Experience</h3>
                     <ul className="space-y-2">
                        <li className="flex items-start gap-2">
                          <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
