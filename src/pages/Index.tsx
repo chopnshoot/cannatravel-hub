@@ -71,13 +71,6 @@ const Index = () => {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-background via-background to-primary/5 py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="flex justify-center mb-8">
-            <img 
-              src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
-              alt="Kush Savvy" 
-              className="h-32 md:h-40 w-auto"
-            />
-          </div>
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
             Explore Cannabis-Friendly
             <span className="text-primary block">Destinations</span>
