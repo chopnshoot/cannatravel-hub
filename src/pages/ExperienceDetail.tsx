@@ -303,8 +303,8 @@ const ExperienceDetail = () => {
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-4 w-4 text-rating fill-rating" />
               ))}
-              <span className="font-semibold">{getOverallRating()}</span>
-              <span className="text-muted-foreground">({mockReviews.length} reviews)</span>
+                           <span className="font-semibold text-foreground">{getOverallRating()}</span>
+                           <span className="text-muted-foreground">({mockReviews.length} reviews)</span>
             </div>
             <Badge variant="secondary">
               {experience.category?.charAt(0).toUpperCase() + experience.category?.slice(1)}
@@ -315,7 +315,7 @@ const ExperienceDetail = () => {
           </div>
           <div className="flex items-center gap-2 text-muted-foreground mb-4">
             <MapPin className="h-4 w-4" />
-            <span>{experience.city}, {experience.state}</span>
+            <span className="text-foreground">{experience.city}, {experience.state}</span>
           </div>
         </div>
 
@@ -366,14 +366,14 @@ const ExperienceDetail = () => {
             {/* Tab Indicators */}
             <div className="mb-6">
               <div className="flex items-center gap-6 text-sm">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-muted-foreground" />
-                  <span>{formatDuration(experience.duration_minutes)}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-muted-foreground" />
-                  <span>Small group</span>
-                </div>
+                 <div className="flex items-center gap-2">
+                   <Clock className="h-4 w-4 text-muted-foreground" />
+                   <span className="text-foreground">{formatDuration(experience.duration_minutes)}</span>
+                 </div>
+                 <div className="flex items-center gap-2">
+                   <Users className="h-4 w-4 text-muted-foreground" />
+                   <span className="text-foreground">Small group</span>
+                 </div>
                 <Badge variant="outline" className="text-success border-success">
                   Free cancellation
                 </Badge>
@@ -409,26 +409,26 @@ const ExperienceDetail = () => {
                   <div>
                     <h3 className="text-xl font-semibold mb-4">Why Travelers Choose This Experience</h3>
                     <ul className="space-y-2">
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
-                        <span>Expert local guide with deep industry knowledge</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
-                        <span>Visit premium dispensaries and cultivation facilities</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
-                        <span>Learn about cannabis history and legalization process</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
-                        <span>Small group experience for personalized attention</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
-                        <span>Safe, legal, and educational environment</span>
-                      </li>
+                       <li className="flex items-start gap-2">
+                         <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
+                         <span className="text-foreground">Expert local guide with deep industry knowledge</span>
+                       </li>
+                       <li className="flex items-start gap-2">
+                         <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
+                         <span className="text-foreground">Visit premium dispensaries and cultivation facilities</span>
+                       </li>
+                       <li className="flex items-start gap-2">
+                         <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
+                         <span className="text-foreground">Learn about cannabis history and legalization process</span>
+                       </li>
+                       <li className="flex items-start gap-2">
+                         <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
+                         <span className="text-foreground">Small group experience for personalized attention</span>
+                       </li>
+                       <li className="flex items-start gap-2">
+                         <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
+                         <span className="text-foreground">Safe, legal, and educational environment</span>
+                       </li>
                     </ul>
                   </div>
 
@@ -478,23 +478,23 @@ const ExperienceDetail = () => {
                   <div>
                     <h3 className="text-lg font-semibold mb-4 text-success">✓ What's Included</h3>
                     <ul className="space-y-3">
-                      {mockIncluded.map((item, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-success mt-0.5 flex-shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
+                       {mockIncluded.map((item, index) => (
+                         <li key={index} className="flex items-start gap-2">
+                           <Check className="h-4 w-4 text-success mt-0.5 flex-shrink-0" />
+                           <span className="text-foreground">{item}</span>
+                         </li>
+                       ))}
                     </ul>
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold mb-4 text-destructive">✗ What's Not Included</h3>
                     <ul className="space-y-3">
-                      {mockNotIncluded.map((item, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <XCircle className="h-4 w-4 text-destructive mt-0.5 flex-shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
+                       {mockNotIncluded.map((item, index) => (
+                         <li key={index} className="flex items-start gap-2">
+                           <XCircle className="h-4 w-4 text-destructive mt-0.5 flex-shrink-0" />
+                           <span className="text-foreground">{item}</span>
+                         </li>
+                       ))}
                     </ul>
                   </div>
                 </div>
@@ -508,7 +508,7 @@ const ExperienceDetail = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                           <h4 className="font-semibold text-success mb-2">📍 Meeting point</h4>
-                          <p className="mb-2">Central Downtown Cannabis District</p>
+                          <p className="mb-2 text-foreground">Central Downtown Cannabis District</p>
                           <p className="text-muted-foreground text-sm mb-4">
                             Meet at the main entrance of the Cannabis Information Center, located at the heart of the legal district.
                           </p>
@@ -552,13 +552,13 @@ const ExperienceDetail = () => {
                             <div className="w-px h-16 bg-border mt-2" />
                           )}
                         </div>
-                        <div className="flex-1 pb-8">
-                          <div className="flex items-center gap-3 mb-2">
-                            <h4 className="font-semibold">{stop.title}</h4>
-                            <Badge variant="outline" className="text-xs">{stop.time}</Badge>
-                          </div>
-                          <p className="text-muted-foreground">{stop.description}</p>
-                        </div>
+                         <div className="flex-1 pb-8">
+                           <div className="flex items-center gap-3 mb-2">
+                             <h4 className="font-semibold text-foreground">{stop.title}</h4>
+                             <Badge variant="outline" className="text-xs">{stop.time}</Badge>
+                           </div>
+                           <p className="text-muted-foreground">{stop.description}</p>
+                         </div>
                       </div>
                     ))}
                   </div>
@@ -569,8 +569,8 @@ const ExperienceDetail = () => {
               <TabsContent value="additional" className="mt-6">
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-semibold mb-3">Important Information</h4>
+                     <div>
+                       <h4 className="font-semibold mb-3 text-foreground">Important Information</h4>
                       <ul className="space-y-2 text-sm text-muted-foreground">
                         <li>• Must be 21+ with valid ID</li>
                         <li>• Confirmation received at time of booking</li>
@@ -581,8 +581,8 @@ const ExperienceDetail = () => {
                         <li>• This experience requires good weather</li>
                       </ul>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-3">Cancellation Policy</h4>
+                     <div>
+                       <h4 className="font-semibold mb-3 text-foreground">Cancellation Policy</h4>
                         <div className="space-y-2 text-sm">
                           <div className="flex items-center gap-2 text-success">
                             <Check className="h-4 w-4" />
@@ -613,18 +613,18 @@ const ExperienceDetail = () => {
                     <CardContent className="p-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="text-center md:text-left">
-                          <div className="text-4xl font-bold mb-2">{getOverallRating()}</div>
+                          <div className="text-4xl font-bold mb-2 text-foreground">{getOverallRating()}</div>
                           <div className="flex items-center justify-center md:justify-start gap-1 mb-2">
                             {[...Array(5)].map((_, i) => (
                               <Star key={i} className="h-5 w-5 text-rating fill-rating" />
                             ))}
                           </div>
-                          <p className="text-muted-foreground">Based on {mockReviews.length} reviews</p>
+                           <p className="text-muted-foreground">Based on {mockReviews.length} reviews</p>
                         </div>
                         <div className="space-y-2">
                           {Object.entries(getRatingBreakdown()).reverse().map(([rating, count]) => (
                             <div key={rating} className="flex items-center gap-3">
-                              <span className="text-sm w-6">{rating} ★</span>
+                              <span className="text-sm w-6 text-foreground">{rating} ★</span>
                               <div className="flex-1 bg-muted rounded-full h-2">
                                 <div 
                                   className="bg-primary h-2 rounded-full" 
@@ -665,19 +665,19 @@ const ExperienceDetail = () => {
                                 />
                                 ))}
                               </div>
-                              <h4 className="font-medium">{review.title}</h4>
+                              <h4 className="font-medium text-foreground">{review.title}</h4>
                             </div>
-                            <div className="text-sm text-muted-foreground text-right">
-                              <div>{review.author}</div>
-                              <div>{review.date}</div>
-                            </div>
+                             <div className="text-sm text-muted-foreground text-right">
+                               <div className="text-foreground">{review.author}</div>
+                               <div>{review.date}</div>
+                             </div>
                           </div>
                           <p className="text-muted-foreground">{review.content}</p>
                           <div className="mt-4 flex items-center gap-4">
-                            <button className="flex items-center gap-1 text-muted-foreground hover:text-foreground text-sm">
-                              <ThumbsUp className="h-4 w-4" />
-                              <span>Helpful</span>
-                            </button>
+                             <button className="flex items-center gap-1 text-muted-foreground hover:text-foreground text-sm">
+                               <ThumbsUp className="h-4 w-4" />
+                               <span className="text-foreground">Helpful</span>
+                             </button>
                           </div>
                         </CardContent>
                       </Card>
@@ -703,20 +703,20 @@ const ExperienceDetail = () => {
                       <div className="flex items-center gap-2 text-special text-sm font-medium mb-1">
                         <span>🔥 Ends August 24</span>
                       </div>
-                      <div className="text-lg font-bold">
-                        <span className="text-special">-20%</span>
-                        <span className="ml-2">{formatPrice(experience.price_from || experience.price)}</span>
-                        <span className="text-sm text-muted-foreground"> per person</span>
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        Was $124.04
-                      </div>
+                       <div className="text-lg font-bold">
+                         <span className="text-special">-20%</span>
+                         <span className="ml-2 text-foreground">{formatPrice(experience.price_from || experience.price)}</span>
+                         <span className="text-sm text-muted-foreground"> per person</span>
+                       </div>
+                       <div className="text-sm text-muted-foreground">
+                         Was $124.04
+                       </div>
                     </div>
 
                     {/* Date & Travelers Selection */}
                     <div className="space-y-3">
                       <div>
-                        <label className="text-sm font-medium mb-2 block">Date</label>
+                        <label className="text-sm font-medium mb-2 block text-foreground">Date</label>
                         <Input
                           type="date"
                           value={selectedDate}
@@ -725,7 +725,7 @@ const ExperienceDetail = () => {
                         />
                       </div>
                       <div>
-                        <label className="text-sm font-medium mb-2 block">Travelers</label>
+                        <label className="text-sm font-medium mb-2 block text-foreground">Travelers</label>
                         <Input
                           type="number"
                           value={travelers}
@@ -736,11 +736,11 @@ const ExperienceDetail = () => {
                         />
                       </div>
                       <div>
-                        <label className="text-sm font-medium mb-2 block">Start time</label>
-                        <div className="flex items-center gap-2">
-                          <span>9:00 AM</span>
-                          <Info className="h-4 w-4 text-muted-foreground" />
-                        </div>
+                         <label className="text-sm font-medium mb-2 block text-foreground">Start time</label>
+                         <div className="flex items-center gap-2">
+                           <span className="text-foreground">9:00 AM</span>
+                           <Info className="h-4 w-4 text-muted-foreground" />
+                         </div>
                       </div>
                     </div>
 
