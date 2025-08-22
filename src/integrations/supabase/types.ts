@@ -416,6 +416,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_booking_with_payment: {
+        Args: {
+          p_experience_date: string
+          p_experience_id: number
+          p_guest_count: number
+          p_total_amount: number
+        }
+        Returns: {
+          booking_id: number
+          booking_reference: string
+        }[]
+      }
       cube: {
         Args: { "": number[] } | { "": number }
         Returns: unknown
@@ -563,6 +575,14 @@ export type Database = {
       sec_to_gc: {
         Args: { "": number }
         Returns: number
+      }
+      update_booking_payment_status: {
+        Args: {
+          p_booking_id: number
+          p_status: string
+          p_stripe_session_id: string
+        }
+        Returns: boolean
       }
     }
     Enums: {
