@@ -743,7 +743,7 @@ const ExperienceDetail = () => {
                         </div>
                       </div>
                     </div>
-                    */}
+                     */}
 
                     {/* Book on Vendor Site Button */}
                     {experience.booking_url ? (
