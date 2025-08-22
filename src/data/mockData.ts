@@ -348,16 +348,16 @@ export const mockDestinations: MockDestination[] = [
   }
 ];
 
-// Search placeholder texts that rotate
+// Search placeholder texts that rotate - focused on events & experiences
 export const searchPlaceholders = [
-  "Find lounges in Denver...",
-  "Book 420-friendly stays in Amsterdam...",
-  "Discover cannabis tours in Barcelona...",
-  "Search dispensaries near me...",
-  "Find cannabis events this weekend...",
-  "Explore wellness retreats in California...",
-  "Browse cannabis cooking classes...",
-  "Find private clubs in New York..."
+  "Find cannabis festivals near me...",
+  "Book Puff & Paint experiences...",
+  "Discover 420 events this weekend...",
+  "Explore cannabis cooking classes...",
+  "Find cannabis yoga sessions...",
+  "Search for cannabis tours...",
+  "Join cannabis social events...",
+  "Book cannabis wellness retreats..."
 ];
 
 // Popular this week (mixed content)

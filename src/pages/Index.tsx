@@ -53,11 +53,11 @@ const Index = () => {
       <section className="relative bg-gradient-to-br from-background via-background to-primary/5 py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Discover Cannabis Tourism
+            Cannabis Events & Experiences
             <span className="text-primary block">Worldwide</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            From Amsterdam coffeeshops to Colorado dispensaries, explore the world's best cannabis-friendly destinations, experiences, and accommodations.
+            Discover unique cannabis experiences, festivals, and events around the globe. From Puff & Paint sessions to international cannabis festivals.
           </p>
           
           {/* Search Bar */}
@@ -73,9 +73,27 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Quick Filter Chips */}
+          {/* Quick Filter Chips - Focus on Events & Experiences */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {KUSHSAVVY_TAXONOMY.slice(0, 6).map((category) => {
+            <Link to="/experiences">
+              <Button
+                variant="default"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 animate-fade-in"
+              >
+                <Compass className="h-4 w-4 mr-2" />
+                Experiences
+              </Button>
+            </Link>
+            <Link to="/events">
+              <Button
+                variant="default"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 animate-fade-in"
+              >
+                <Calendar className="h-4 w-4 mr-2" />
+                Events
+              </Button>
+            </Link>
+            {KUSHSAVVY_TAXONOMY.filter(cat => !['experiences', 'events'].includes(cat.slug)).slice(0, 4).map((category) => {
               const Icon = getCategoryIcon(category.slug);
               return (
                 <Link key={category.slug} to={category.path}>
@@ -108,201 +126,17 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Featured Stays */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                420-Friendly Stays
-              </h2>
-              <p className="text-muted-foreground">
-                Cannabis-friendly accommodations worldwide
-              </p>
-            </div>
-            <Link to="/stays">
-              <Button variant="outline" className="hover:bg-primary hover:text-primary-foreground">
-                See All Stays
-                <ChevronRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mockStays.map((stay) => (
-              <Link key={stay.id} to={`/stays/${stay.id}`}>
-                <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={stay.image_url}
-                      alt={stay.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                    <Badge className="absolute top-3 left-3 bg-primary text-primary-foreground">
-                      {stay.type === 'hotel' ? 'Hotel' : stay.type === 'rental' ? 'Rental' : stay.type === 'resort' ? 'Resort' : 'Boutique'}
-                    </Badge>
-                  </div>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-foreground">{stay.name}</h3>
-                      <div className="flex items-center">
-                        <Star className="h-3 w-3 fill-yellow-400 text-yellow-400 mr-1" />
-                        <span className="text-sm">{stay.rating}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center text-muted-foreground text-sm mb-2">
-                      <MapPin className="h-3 w-3 mr-1" />
-                      {stay.location}, {stay.city}
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-wrap gap-1">
-                        {stay.features.slice(0, 1).map((feature, index) => (
-                          <Badge key={index} variant="outline" className="text-xs">
-                            <Leaf className="h-2 w-2 mr-1" />
-                            {feature}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="text-right">
-                        <div className="font-bold text-primary">
-                          {stay.currency === 'USD' ? '$' : '€'}{stay.price_per_night}
-                        </div>
-                        <div className="text-xs text-muted-foreground">per night</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Trending Dispensaries */}
-      <section className="py-16 px-4 bg-muted/20">
+      {/* Featured Experiences - Promoted Section */}
+      <section className="py-20 px-4 bg-gradient-to-br from-primary/5 via-background to-primary/10">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Trending Dispensaries
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+                <span className="text-primary">Featured</span> Cannabis Experiences
               </h2>
-              <p className="text-muted-foreground">
-                Popular cannabis retailers worldwide
-              </p>
-            </div>
-            <Link to="/dispensaries">
-              <Button variant="outline" className="hover:bg-primary hover:text-primary-foreground">
-                See All Dispensaries
-                <ChevronRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mockDispensaries.map((dispensary) => (
-              <Link key={dispensary.id} to={`/dispensaries/${dispensary.id}`}>
-                <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src={dispensary.image_url}
-                      alt={dispensary.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                    {dispensary.trending && (
-                      <Badge className="absolute top-3 left-3 bg-red-500 text-white">
-                        <TrendingUp className="h-3 w-3 mr-1" />
-                        Trending
-                      </Badge>
-                    )}
-                  </div>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-foreground line-clamp-1">{dispensary.name}</h3>
-                      <div className="flex items-center">
-                        <Star className="h-3 w-3 fill-yellow-400 text-yellow-400 mr-1" />
-                        <span className="text-sm">{dispensary.rating}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center text-muted-foreground text-sm">
-                      <MapPin className="h-3 w-3 mr-1" />
-                      {dispensary.location}, {dispensary.city}
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Lounges */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Cannabis Lounges & Clubs
-              </h2>
-              <p className="text-muted-foreground">
-                Social consumption venues and private clubs
-              </p>
-            </div>
-            <Link to="/lounges">
-              <Button variant="outline" className="hover:bg-primary hover:text-primary-foreground">
-                See All Lounges
-                <ChevronRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mockLounges.map((lounge) => (
-              <Link key={lounge.id} to={`/lounges/${lounge.id}`}>
-                <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={lounge.image_url}
-                      alt={lounge.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-foreground">{lounge.name}</h3>
-                      <div className="flex items-center">
-                        <Star className="h-3 w-3 fill-yellow-400 text-yellow-400 mr-1" />
-                        <span className="text-sm">{lounge.rating}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center text-muted-foreground text-sm mb-3">
-                      <MapPin className="h-3 w-3 mr-1" />
-                      {lounge.location}, {lounge.city}
-                    </div>
-                    <div className="flex flex-wrap gap-1">
-                      {lounge.tags.map((tag, index) => (
-                        <Badge key={index} variant="outline" className="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Experiences */}
-      <section className="py-16 px-4 bg-muted/20">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Cannabis Experiences
-              </h2>
-              <p className="text-muted-foreground">
-                Tours, classes, and cannabis-enhanced activities
+              <p className="text-lg text-muted-foreground">
+                Unique tours, classes, and cannabis-enhanced activities worldwide
               </p>
             </div>
             <Link to="/experiences">
@@ -313,7 +147,7 @@ const Index = () => {
             </Link>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {mockExperiences.map((experience) => (
               <Link key={experience.id} to={`/experiences/${experience.id}`}>
                 <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
@@ -350,16 +184,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Upcoming Events */}
-      <section className="py-16 px-4">
+      {/* Upcoming Events - Promoted Section */}
+      <section className="py-20 px-4 bg-gradient-to-br from-background via-muted/20 to-primary/5">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                Upcoming Events
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+                <span className="text-primary">Upcoming</span> Cannabis Events
               </h2>
-              <p className="text-muted-foreground">
-                Cannabis festivals, concerts, and gatherings
+              <p className="text-lg text-muted-foreground">
+                Cannabis festivals, concerts, and community gatherings you can't miss
               </p>
             </div>
             <Link to="/events">
@@ -370,7 +204,7 @@ const Index = () => {
             </Link>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {mockEvents.map((event) => (
               <Link key={event.id} to={`/events/${event.id}`}>
                 <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
