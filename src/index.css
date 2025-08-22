@@ -43,6 +43,9 @@ All colors MUST be HSL.
     --cannabis-light: 150 40% 85%;
     --success: 142 76% 36%;
     --warning: 38 92% 50%;
+    --info: 200 100% 50%;
+    --rating: 45 93% 47%;
+    --special: 0 84% 60%;
   }
 
   .dark {
@@ -80,6 +83,9 @@ All colors MUST be HSL.
     --cannabis-light: 150 20% 20%;
     --success: 142 76% 40%;
     --warning: 38 92% 55%;
+    --info: 200 100% 60%;
+    --rating: 45 93% 55%;
+    --special: 0 84% 65%;
   }
 }
 

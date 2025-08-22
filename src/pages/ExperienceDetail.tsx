@@ -301,7 +301,7 @@ const ExperienceDetail = () => {
           <div className="flex items-center gap-4 mb-4">
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                <Star key={i} className="h-4 w-4 text-rating fill-rating" />
               ))}
               <span className="font-semibold">{getOverallRating()}</span>
               <span className="text-muted-foreground">({mockReviews.length} reviews)</span>
@@ -309,7 +309,7 @@ const ExperienceDetail = () => {
             <Badge variant="secondary">
               {experience.category?.charAt(0).toUpperCase() + experience.category?.slice(1)}
             </Badge>
-            <div className="text-sm text-red-500 font-medium">
+            <div className="text-sm text-special font-medium">
               🔥 Special Offer
             </div>
           </div>
@@ -374,10 +374,10 @@ const ExperienceDetail = () => {
                   <Users className="h-4 w-4 text-muted-foreground" />
                   <span>Small group</span>
                 </div>
-                <Badge variant="outline" className="text-green-600 border-green-600">
+                <Badge variant="outline" className="text-success border-success">
                   Free cancellation
                 </Badge>
-                <Badge variant="outline" className="text-blue-600 border-blue-600">
+                <Badge variant="outline" className="text-info border-info">
                   Reserve now & pay later
                 </Badge>
               </div>
@@ -476,22 +476,22 @@ const ExperienceDetail = () => {
               <TabsContent value="included" className="mt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <h3 className="text-lg font-semibold mb-4 text-green-600">✓ What's Included</h3>
+                    <h3 className="text-lg font-semibold mb-4 text-success">✓ What's Included</h3>
                     <ul className="space-y-3">
                       {mockIncluded.map((item, index) => (
                         <li key={index} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <Check className="h-4 w-4 text-success mt-0.5 flex-shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-4 text-red-600">✗ What's Not Included</h3>
+                    <h3 className="text-lg font-semibold mb-4 text-destructive">✗ What's Not Included</h3>
                     <ul className="space-y-3">
                       {mockNotIncluded.map((item, index) => (
                         <li key={index} className="flex items-start gap-2">
-                          <XCircle className="h-4 w-4 text-red-500 mt-0.5 flex-shrink-0" />
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 flex-shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -507,7 +507,7 @@ const ExperienceDetail = () => {
                     <CardContent className="p-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                          <h4 className="font-semibold text-green-600 mb-2">📍 Meeting point</h4>
+                          <h4 className="font-semibold text-success mb-2">📍 Meeting point</h4>
                           <p className="mb-2">Central Downtown Cannabis District</p>
                           <p className="text-muted-foreground text-sm mb-4">
                             Meet at the main entrance of the Cannabis Information Center, located at the heart of the legal district.
@@ -517,15 +517,15 @@ const ExperienceDetail = () => {
                           </Button>
                         </div>
                         <div>
-                          <h4 className="font-semibold text-blue-600 mb-2">🏁 End point</h4>
+                          <h4 className="font-semibold text-info mb-2">🏁 End point</h4>
                           <p className="text-muted-foreground">This activity ends back at the meeting point.</p>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <div className="bg-blue-50 dark:bg-blue-950/20 p-4 rounded-lg">
-                    <h4 className="font-medium mb-2">⏰ Start time: 9:00 AM</h4>
+                  <div className="bg-info/10 p-4 rounded-lg border border-info/20">
+                    <h4 className="font-medium mb-2 text-info">⏰ Start time: 9:00 AM</h4>
                     <p className="text-sm text-muted-foreground">
                       Check-in: 8:45 AM - Your guide will be holding a CANNABIS TOURS sign, right by the information center entrance.
                     </p>
@@ -583,23 +583,23 @@ const ExperienceDetail = () => {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-3">Cancellation Policy</h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex items-center gap-2 text-green-600">
-                          <Check className="h-4 w-4" />
-                          <span>Free cancellation up to 24 hours before the experience starts (local time)</span>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex items-center gap-2 text-success">
+                            <Check className="h-4 w-4" />
+                            <span>Free cancellation up to 24 hours before the experience starts (local time)</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-success">
+                            <Check className="h-4 w-4" />
+                            <span>Reserve Now and Pay Later - Secure your spot while staying flexible</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 text-green-600">
-                          <Check className="h-4 w-4" />
-                          <span>Reserve Now and Pay Later - Secure your spot while staying flexible</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-yellow-50 dark:bg-yellow-950/20 p-4 rounded-lg">
-                    <h4 className="font-medium mb-2">⚠️ Health & Safety</h4>
+                  <div className="bg-warning/10 border border-warning/20 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2 text-warning">⚠️ Health & Safety</h4>
                     <p className="text-sm text-muted-foreground">
-                      We operate in all weather conditions, please dress appropriately. If the Duomo is closed for religious services, an alternative location will be visited instead.
+                      We operate in all weather conditions, please dress appropriately. If the venue is closed for maintenance, an alternative location will be visited instead.
                     </p>
                   </div>
                 </div>
@@ -616,7 +616,7 @@ const ExperienceDetail = () => {
                           <div className="text-4xl font-bold mb-2">{getOverallRating()}</div>
                           <div className="flex items-center justify-center md:justify-start gap-1 mb-2">
                             {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+                              <Star key={i} className="h-5 w-5 text-rating fill-rating" />
                             ))}
                           </div>
                           <p className="text-muted-foreground">Based on {mockReviews.length} reviews</p>
@@ -659,10 +659,10 @@ const ExperienceDetail = () => {
                             <div>
                               <div className="flex items-center gap-1 mb-1">
                                 {[...Array(5)].map((_, i) => (
-                                  <Star 
-                                    key={i} 
-                                    className={`h-4 w-4 ${i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground'}`} 
-                                  />
+                                <Star 
+                                  key={i} 
+                                  className={`h-4 w-4 ${i < review.rating ? 'text-rating fill-rating' : 'text-muted-foreground'}`} 
+                                />
                                 ))}
                               </div>
                               <h4 className="font-medium">{review.title}</h4>
@@ -699,12 +699,12 @@ const ExperienceDetail = () => {
                 <CardContent className="p-6">
                   <div className="space-y-4">
                     {/* Special Offer Banner */}
-                    <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                      <div className="flex items-center gap-2 text-red-600 text-sm font-medium mb-1">
+                    <div className="bg-special/10 border border-special/20 rounded-lg p-3">
+                      <div className="flex items-center gap-2 text-special text-sm font-medium mb-1">
                         <span>🔥 Ends August 24</span>
                       </div>
                       <div className="text-lg font-bold">
-                        <span className="text-red-600">-20%</span>
+                        <span className="text-special">-20%</span>
                         <span className="ml-2">{formatPrice(experience.price_from || experience.price)}</span>
                         <span className="text-sm text-muted-foreground"> per person</span>
                       </div>
@@ -745,25 +745,25 @@ const ExperienceDetail = () => {
                     </div>
 
                     {/* Check Availability Button */}
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                    <Button className="w-full bg-success hover:bg-success/90 text-white">
                       Check Availability
                     </Button>
 
                     {/* Benefits */}
                     <div className="space-y-2 text-sm">
-                      <div className="flex items-center gap-2 text-green-600">
+                      <div className="flex items-center gap-2 text-success">
                         <Check className="h-4 w-4" />
                         <span>Free cancellation up to 24 hours before the experience starts (local time)</span>
                       </div>
-                      <div className="flex items-center gap-2 text-green-600">
+                      <div className="flex items-center gap-2 text-success">
                         <Check className="h-4 w-4" />
                         <span>Reserve Now and Pay Later - Secure your spot while staying flexible</span>
                       </div>
                     </div>
 
                     {/* Book Ahead Notice */}
-                    <div className="bg-blue-50 dark:bg-blue-950/20 p-3 rounded-lg">
-                      <div className="flex items-center gap-2 text-blue-600 text-sm font-medium mb-1">
+                    <div className="bg-info/10 border border-info/20 p-3 rounded-lg">
+                      <div className="flex items-center gap-2 text-info text-sm font-medium mb-1">
                         <Calendar className="h-4 w-4" />
                         <span>Book ahead!</span>
                       </div>
@@ -822,7 +822,7 @@ const ExperienceDetail = () => {
                           <div className="mb-2">
                             <div className="flex items-center gap-1 mb-1">
                               {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-3 w-3 text-yellow-400 fill-yellow-400" />
+                                <Star key={i} className="h-3 w-3 text-rating fill-rating" />
                               ))}
                               <span className="text-sm font-medium">{exp.rating}</span>
                               <span className="text-xs text-muted-foreground">(150)</span>
@@ -859,9 +859,9 @@ const ExperienceDetail = () => {
               <div className="text-lg font-bold">{formatPrice(experience.price_from || experience.price)} per person</div>
               <div className="text-sm text-muted-foreground">Lowest Price Guarantee</div>
             </div>
-            <Button className="bg-green-600 hover:bg-green-700">
-              Check Availability
-            </Button>
+                            <Button className="bg-success hover:bg-success/90">
+                              Check Availability
+                            </Button>
           </div>
         </div>
       </div>
