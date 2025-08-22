@@ -54,8 +54,11 @@ const Auth = () => {
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="flex items-center justify-center mb-4">
-            <Leaf className="h-8 w-8 text-primary" />
-            <span className="ml-2 text-2xl font-bold text-foreground">CannaTourism</span>
+            <img 
+              src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
+              alt="Kush Savvy" 
+              className="h-12 w-auto"
+            />
           </div>
           <h1 className="text-2xl font-semibold text-foreground">Welcome back</h1>
           <p className="text-muted-foreground">Sign in to your account or create a new one</p>

@@ -26,9 +26,12 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <Leaf className="h-8 w-8 text-primary" />
-            <span className="text-xl font-bold text-foreground">CannaTourism</span>
+          <Link to="/" className="flex items-center">
+            <img 
+              src="/lovable-uploads/7a3e9578-43e0-45e7-93df-fef80a74f8c6.png" 
+              alt="Kush Savvy" 
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
