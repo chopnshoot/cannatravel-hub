@@ -66,7 +66,10 @@ export default {
 				warning: 'hsl(var(--warning))',
 				info: 'hsl(var(--info))',
 				rating: 'hsl(var(--rating))',
-				special: 'hsl(var(--special))'
+				special: {
+					DEFAULT: 'hsl(var(--special))',
+					foreground: 'hsl(var(--special-foreground))'
+				}
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

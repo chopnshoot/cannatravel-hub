@@ -46,6 +46,7 @@ All colors MUST be HSL.
     --info: 200 100% 50%;
     --rating: 45 93% 47%;
     --special: 0 84% 60%;
+    --special-foreground: 0 0% 100%;
   }
 
   .dark {
@@ -86,6 +87,7 @@ All colors MUST be HSL.
     --info: 200 100% 60%;
     --rating: 45 93% 55%;
     --special: 0 84% 65%;
+    --special-foreground: 0 0% 100%;
   }
 }
 

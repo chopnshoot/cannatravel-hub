@@ -410,23 +410,23 @@ const ExperienceDetail = () => {
                     <h3 className="text-xl font-semibold mb-4">Why Travelers Choose This Experience</h3>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                         <span>Expert local guide with deep industry knowledge</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                         <span>Visit premium dispensaries and cultivation facilities</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                         <span>Learn about cannabis history and legalization process</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                         <span>Small group experience for personalized attention</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Check className="h-5 w-5 text-success mt-0.5 flex-shrink-0" />
                         <span>Safe, legal, and educational environment</span>
                       </li>
                     </ul>
@@ -453,7 +453,7 @@ const ExperienceDetail = () => {
                                     <h4 className="font-medium mb-2 line-clamp-2">{exp.title}</h4>
                                     <div className="flex items-center justify-between text-sm">
                                       <div className="flex items-center gap-1">
-                                        <Star className="h-3 w-3 text-yellow-400 fill-yellow-400" />
+                                        <Star className="h-3 w-3 text-rating fill-rating" />
                                         <span>{exp.rating}</span>
                                       </div>
                                       <span className="font-semibold">from {formatPrice(exp.price_from)}</span>
@@ -780,7 +780,7 @@ const ExperienceDetail = () => {
                         className="flex-1"
                         onClick={() => setIsWishlisted(!isWishlisted)}
                       >
-                        <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+                        <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-destructive text-destructive' : ''}`} />
                       </Button>
                       <Button variant="outline" size="sm" className="flex-1">
                         <Share2 className="h-4 w-4" />
@@ -812,10 +812,10 @@ const ExperienceDetail = () => {
                             />
                           </AspectRatio>
                           <div className="absolute top-3 left-3">
-                            <Badge className="bg-red-600 text-white">Special Offer</Badge>
+                            <Badge className="bg-special text-special-foreground">Special Offer</Badge>
                           </div>
                           <button className="absolute top-3 right-3">
-                            <Heart className="h-5 w-5 text-white hover:fill-red-500 hover:text-red-500" />
+                            <Heart className="h-5 w-5 text-white hover:fill-destructive hover:text-destructive" />
                           </button>
                         </div>
                         <CardContent className="p-4">
