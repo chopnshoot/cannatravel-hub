@@ -43,6 +43,12 @@ const Navigation = () => {
               Home
             </Link>
             <Link
+              to="/dispensaries"
+              className="text-foreground hover:text-primary transition-colors duration-200"
+            >
+              Dispensaries
+            </Link>
+            <Link
               to="/destinations"
               className="text-foreground hover:text-primary transition-colors duration-200"
             >
@@ -127,6 +133,13 @@ const Navigation = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
+              </Link>
+              <Link
+                to="/dispensaries"
+                className="block px-3 py-2 text-foreground hover:text-primary transition-colors duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Dispensaries
               </Link>
               <Link
                 to="/destinations"
