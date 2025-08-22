@@ -12,6 +12,7 @@ import ExperienceDetail from "./pages/ExperienceDetail";
 import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
 import Dispensaries from "./pages/Dispensaries";
+import DispensaryDetail from "./pages/DispensaryDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const App = () => (
               <Route path="/destinations" element={<Destinations />} />
               <Route path="/destinations/:id" element={<DestinationDetail />} />
               <Route path="/dispensaries" element={<Dispensaries />} />
+              <Route path="/dispensaries/:id" element={<DispensaryDetail />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
