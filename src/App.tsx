@@ -14,9 +14,13 @@ import DestinationDetail from "./pages/DestinationDetail";
 import Dispensaries from "./pages/Dispensaries";
 import DispensaryDetail from "./pages/DispensaryDetail";
 import Stays from "./pages/Stays";
+import StayDetail from "./pages/StayDetail";
 import Lounges from "./pages/Lounges";
+import LoungeDetail from "./pages/LoungeDetail";
 import Events from "./pages/Events";
+import EventDetail from "./pages/EventDetail";
 import Guides from "./pages/Guides";
+import GuideDetail from "./pages/GuideDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,7 +40,7 @@ const App = () => (
               
               {/* Stays Routes */}
               <Route path="/stays" element={<Stays />} />
-              <Route path="/stays/:id" element={<NotFound />} />
+              <Route path="/stays/:id" element={<StayDetail />} />
               
               {/* Dispensaries Routes */}
               <Route path="/dispensaries" element={<Dispensaries />} />
@@ -44,7 +48,7 @@ const App = () => (
               
               {/* Lounges Routes */}
               <Route path="/lounges" element={<Lounges />} />
-              <Route path="/lounges/:id" element={<NotFound />} />
+              <Route path="/lounges/:id" element={<LoungeDetail />} />
               
               {/* Experiences Routes */}
               <Route path="/experiences" element={<Experiences />} />
@@ -52,7 +56,7 @@ const App = () => (
               
               {/* Events Routes */}
               <Route path="/events" element={<Events />} />
-              <Route path="/events/:id" element={<NotFound />} />
+              <Route path="/events/:id" element={<EventDetail />} />
               
               {/* Destinations Routes */}
               <Route path="/destinations" element={<Destinations />} />
@@ -60,7 +64,7 @@ const App = () => (
               
               {/* Guides Routes */}
               <Route path="/guides" element={<Guides />} />
-              <Route path="/guides/:id" element={<NotFound />} />
+              <Route path="/guides/:id" element={<GuideDetail />} />
               
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
