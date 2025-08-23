@@ -6,7 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { MapPin, Star, Clock, Users, Search, Hotel, Store, Music, Calendar, BookOpen, TrendingUp, Eye, ChevronRight, Leaf, Car, Coffee, Plane, Compass, Crosshair } from 'lucide-react';
 import Navigation from '@/components/Navigation';
-import { LocationSelector } from '@/components/LocationSelector';
 import { useLocation } from '@/contexts/LocationProvider';
 import { sortByDistance, formatDistance } from '@/lib/geo';
 import { KUSHSAVVY_TAXONOMY } from '@/config/taxonomy';
@@ -95,19 +94,16 @@ const Index = () => {
             Discover unique cannabis experiences, festivals, and events {hasLocation ? 'near you' : 'around the globe'}. From Puff & Paint sessions to international cannabis festivals.
           </p>
           
-          {/* Location & Search Bar */}
-          <div className="max-w-3xl mx-auto mb-8 space-y-4">
-            <div className="flex flex-col md:flex-row gap-4">
-              <LocationSelector className="md:w-64" />
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
-                <Input
-                  placeholder={searchPlaceholders[currentPlaceholder]}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-12 pr-4 py-4 text-lg border-2 border-border hover:border-primary/50 focus:border-primary transition-colors"
-                />
-              </div>
+          {/* Search Bar */}
+          <div className="max-w-3xl mx-auto mb-8">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
+              <Input
+                placeholder={searchPlaceholders[currentPlaceholder]}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-12 pr-4 py-4 text-lg border-2 border-border hover:border-primary/50 focus:border-primary transition-colors"
+              />
             </div>
           </div>
 
