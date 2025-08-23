@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
-import { Leaf, Menu, X, User, LogOut, Search } from 'lucide-react';
+import { Leaf, Menu, X, User, LogOut } from 'lucide-react';
 import { LocationSelector } from '@/components/LocationSelector';
 import {
   DropdownMenu,
@@ -11,7 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import GlobalSearch from '@/components/GlobalSearch';
 
 const Navigation = () => {
   const { user, signOut } = useAuth();
@@ -37,22 +36,10 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4">
-            {/* Location Selector */}
+          <div className="hidden md:flex items-center space-x-6">
+            {/* Location Selector - Hero Element */}
             <div className="w-48">
               <LocationSelector className="w-full" />
-            </div>
-            
-            {/* Global Search */}
-            <div className="w-64">
-              <GlobalSearch 
-                trigger={
-                  <Button variant="outline" className="w-full justify-start text-muted-foreground">
-                    <Search className="h-4 w-4 mr-2" />
-                    Search...
-                  </Button>
-                }
-              />
             </div>
             
             <Link
@@ -137,11 +124,6 @@ const Navigation = () => {
               {/* Mobile Location */}
               <div className="px-3 py-2">
                 <LocationSelector showInline={true} />
-              </div>
-              
-              {/* Mobile Search */}
-              <div className="px-3 py-2">
-                <GlobalSearch showInline={true} />
               </div>
               
               <Link

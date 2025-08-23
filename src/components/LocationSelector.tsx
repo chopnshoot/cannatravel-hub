@@ -183,7 +183,7 @@ export const LocationSelector: React.FC<LocationSelectorProps> = ({
       {activeLocation && (
         <div className="pt-2 border-t border-border">
           <p className="text-sm text-muted-foreground mb-2">Current Selection:</p>
-          <Badge variant="outline" className="max-w-full">
+          <Badge variant="default" className="max-w-full bg-primary/10 text-primary border-primary/20">
             <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
             <span className="truncate">
               {selectedLocation?.city || 'Current Location'}
@@ -206,8 +206,8 @@ export const LocationSelector: React.FC<LocationSelectorProps> = ({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="outline"
-          className={`justify-start text-left font-normal ${className}`}
+          variant="default"
+          className={`justify-start text-left font-medium shadow-lg hover:shadow-xl transition-all ${className}`}
         >
           <MapPin className="h-4 w-4 mr-2 flex-shrink-0" />
           <span className="truncate">
