@@ -6,8 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { useLocation } from '@/contexts/LocationProvider';
-import { sortByDistance, formatDistance } from '@/lib/geo';
 import { Search, MapPin, Calendar, Building2, X } from 'lucide-react';
 
 interface SearchResult {
@@ -37,7 +35,6 @@ const GlobalSearch = ({
   const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
-  const { getActiveLocation } = useLocation();
 
   useEffect(() => {
     if (query.length < 2) {
