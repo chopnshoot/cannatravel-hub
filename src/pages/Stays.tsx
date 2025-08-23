@@ -8,6 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MapPin, Star, Wifi, Car, Coffee, Leaf, Search, Filter } from 'lucide-react';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { LocationSelector } from '@/components/LocationSelector';
+import { useLocation } from '@/contexts/LocationProvider';
+import { sortByDistance, formatDistance } from '@/lib/geo';
 
 interface Stay {
   id: string;
@@ -24,6 +27,9 @@ interface Stay {
   amenities: string[];
   cannabis_friendly_features: string[];
   description: string;
+  lat?: number;
+  lng?: number;
+  distance?: number;
 }
 
 const Stays = () => {
@@ -33,6 +39,7 @@ const Stays = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedCity, setSelectedCity] = useState<string>('all');
   const [sortBy, setSortBy] = useState<string>('rating');
+  const { getActiveLocation } = useLocation();
 
   useEffect(() => {
     fetchStays();
@@ -57,7 +64,9 @@ const Stays = () => {
           image_url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
           amenities: ['WiFi', 'Parking', 'Spa', 'Restaurant'],
           cannabis_friendly_features: ['Designated smoking areas', 'Cannabis concierge', 'Storage lockers'],
-          description: 'Luxury hotel in downtown Denver with cannabis-friendly amenities'
+          description: 'Luxury hotel in downtown Denver with cannabis-friendly amenities',
+          lat: 39.7392 + (Math.random() - 0.5) * 0.1,
+          lng: -104.9903 + (Math.random() - 0.5) * 0.1
         },
         {
           id: '2',
@@ -73,7 +82,9 @@ const Stays = () => {
           image_url: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800',
           amenities: ['WiFi', 'Kitchen', 'Garden', 'Bikes'],
           cannabis_friendly_features: ['Private smoking lounge', 'Vaporizer included', 'Local dispensary guide'],
-          description: 'Beautiful canal house rental in the heart of Amsterdam'
+          description: 'Beautiful canal house rental in the heart of Amsterdam',
+          lat: 52.3676 + (Math.random() - 0.5) * 0.1,
+          lng: 4.9041 + (Math.random() - 0.5) * 0.1
         },
         {
           id: '3',
@@ -89,7 +100,9 @@ const Stays = () => {
           image_url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
           amenities: ['Spa', 'Yoga Studio', 'Organic Restaurant', 'Hiking Trails'],
           cannabis_friendly_features: ['CBD spa treatments', 'Cannabis yoga classes', 'Farm-to-table infused dining'],
-          description: 'Luxury wellness resort with cannabis integration and ocean views'
+          description: 'Luxury wellness resort with cannabis integration and ocean views',
+          lat: 39.3078 + (Math.random() - 0.5) * 0.1,
+          lng: -123.8013 + (Math.random() - 0.5) * 0.1
         }
       ];
       setStays(mockStays);
@@ -100,28 +113,41 @@ const Stays = () => {
     }
   };
 
-  const filteredStays = stays.filter(stay => {
-    const matchesSearch = stay.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         stay.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         stay.city.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesType = selectedType === 'all' || stay.type === selectedType;
-    const matchesCity = selectedCity === 'all' || stay.city === selectedCity;
+  const filteredStays = (() => {
+    let filtered = stays.filter(stay => {
+      const matchesSearch = stay.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           stay.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           stay.city.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesType = selectedType === 'all' || stay.type === selectedType;
+      const matchesCity = selectedCity === 'all' || stay.city === selectedCity;
+      
+      return matchesSearch && matchesType && matchesCity;
+    });
+
+    // Sort stays
+    const userLocation = getActiveLocation();
     
-    return matchesSearch && matchesType && matchesCity;
-  }).sort((a, b) => {
-    switch (sortBy) {
-      case 'price-low':
-        return a.price_per_night - b.price_per_night;
-      case 'price-high':
-        return b.price_per_night - a.price_per_night;
-      case 'rating':
-        return b.rating - a.rating;
-      case 'reviews':
-        return b.reviews - a.reviews;
-      default:
-        return 0;
+    if (sortBy === 'distance' && userLocation) {
+      filtered = sortByDistance(filtered, userLocation.coords);
+    } else {
+      filtered.sort((a, b) => {
+        switch (sortBy) {
+          case 'price-low':
+            return a.price_per_night - b.price_per_night;
+          case 'price-high':
+            return b.price_per_night - a.price_per_night;
+          case 'rating':
+            return b.rating - a.rating;
+          case 'reviews':
+            return b.reviews - a.reviews;
+          default:
+            return 0;
+        }
+      });
     }
-  });
+
+    return filtered;
+  })();
 
   const cities = [...new Set(stays.map(stay => stay.city))];
   const stayTypes = [
@@ -180,7 +206,9 @@ const Stays = () => {
 
         {/* Filters */}
         <div className="bg-card border border-border rounded-lg p-6 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-4">
+            <LocationSelector />
+            
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
@@ -228,6 +256,7 @@ const Stays = () => {
                 <SelectItem value="reviews">Most Reviews</SelectItem>
                 <SelectItem value="price-low">Price: Low to High</SelectItem>
                 <SelectItem value="price-high">Price: High to Low</SelectItem>
+                <SelectItem value="distance">Distance (closest)</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -281,9 +310,16 @@ const Stays = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center text-muted-foreground text-sm mb-2">
-                    <MapPin className="h-4 w-4 mr-1" />
-                    {stay.location}, {stay.city}
+                  <div className="flex items-center text-muted-foreground text-sm mb-2 gap-3">
+                    <div className="flex items-center">
+                      <MapPin className="h-4 w-4 mr-1" />
+                      {stay.location}, {stay.city}
+                    </div>
+                    {stay.distance != null && (
+                      <Badge variant="secondary" className="text-xs">
+                        {formatDistance(stay.distance)}
+                      </Badge>
+                    )}
                   </div>
 
                   <CardDescription className="text-sm mb-3">

@@ -4,8 +4,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { MapPin, Star, Clock, Users, Search, Hotel, Store, Music, Calendar, BookOpen, TrendingUp, Eye, ChevronRight, Leaf, Car, Coffee, Plane, Compass } from 'lucide-react';
+import { MapPin, Star, Clock, Users, Search, Hotel, Store, Music, Calendar, BookOpen, TrendingUp, Eye, ChevronRight, Leaf, Car, Coffee, Plane, Compass, Crosshair } from 'lucide-react';
 import Navigation from '@/components/Navigation';
+import { LocationSelector } from '@/components/LocationSelector';
+import { useLocation } from '@/contexts/LocationProvider';
+import { sortByDistance, formatDistance } from '@/lib/geo';
 import { KUSHSAVVY_TAXONOMY } from '@/config/taxonomy';
 import { 
   mockStays, 
@@ -22,6 +25,7 @@ import {
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPlaceholder, setCurrentPlaceholder] = useState(0);
+  const { hasLocation, getActiveLocation } = useLocation();
 
   // Rotate search placeholders
   useEffect(() => {
@@ -44,6 +48,37 @@ const Index = () => {
     }
   };
 
+  // Get location-aware content
+  const userLocation = getActiveLocation();
+  const locationText = hasLocation 
+    ? `Near ${userLocation?.city || 'You'}` 
+    : 'Worldwide';
+
+  // Sort content by proximity if location is available
+  const getSortedExperiences = () => {
+    if (userLocation && mockExperiences.length > 0) {
+      // Add mock coordinates for sorting demonstration
+      const experiencesWithLocation = mockExperiences.map(exp => ({
+        ...exp,
+        lat: 40.7128 + (Math.random() - 0.5) * 0.1, // Mock NYC area
+        lng: -74.0060 + (Math.random() - 0.5) * 0.1
+      }));
+      return sortByDistance(experiencesWithLocation, userLocation.coords);
+    }
+    return mockExperiences;
+  };
+
+  const getSortedEvents = () => {
+    if (userLocation && mockEvents.length > 0) {
+      const eventsWithLocation = mockEvents.map(event => ({
+        ...event,
+        lat: 40.7128 + (Math.random() - 0.5) * 0.1,
+        lng: -74.0060 + (Math.random() - 0.5) * 0.1
+      }));
+      return sortByDistance(eventsWithLocation, userLocation.coords);
+    }
+    return mockEvents;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -54,22 +89,25 @@ const Index = () => {
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
             Cannabis Events & Experiences
-            <span className="text-primary block">Worldwide</span>
+            <span className="text-primary block">{locationText}</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Discover unique cannabis experiences, festivals, and events around the globe. From Puff & Paint sessions to international cannabis festivals.
+            Discover unique cannabis experiences, festivals, and events {hasLocation ? 'near you' : 'around the globe'}. From Puff & Paint sessions to international cannabis festivals.
           </p>
           
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
-              <Input
-                placeholder={searchPlaceholders[currentPlaceholder]}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 pr-4 py-4 text-lg border-2 border-border hover:border-primary/50 focus:border-primary transition-colors"
-              />
+          {/* Location & Search Bar */}
+          <div className="max-w-3xl mx-auto mb-8 space-y-4">
+            <div className="flex flex-col md:flex-row gap-4">
+              <LocationSelector className="md:w-64" />
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
+                <Input
+                  placeholder={searchPlaceholders[currentPlaceholder]}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 pr-4 py-4 text-lg border-2 border-border hover:border-primary/50 focus:border-primary transition-colors"
+                />
+              </div>
             </div>
           </div>
 
@@ -148,7 +186,7 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mockExperiences.map((experience) => (
+            {getSortedExperiences().slice(0, 6).map((experience) => (
               <Link key={experience.id} to={`/experiences/${experience.id}`}>
                 <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
                   <div className="relative h-40 overflow-hidden">
@@ -171,6 +209,12 @@ const Index = () => {
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Clock className="h-3 w-3" />
                         <span>{experience.duration}</span>
+                        {'distance' in experience && typeof experience.distance === 'number' && (
+                          <>
+                            <MapPin className="h-3 w-3 ml-2" />
+                            <span>{formatDistance(experience.distance)}</span>
+                          </>
+                        )}
                       </div>
                       <div className="font-bold text-primary">
                         ${experience.price}
@@ -205,7 +249,7 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mockEvents.map((event) => (
+            {getSortedEvents().slice(0, 6).map((event) => (
               <Link key={event.id} to={`/events/${event.id}`}>
                 <Card className="group cursor-pointer overflow-hidden hover:shadow-lg transition-all duration-300 hover-scale">
                   <div className="relative h-48 overflow-hidden">
@@ -225,9 +269,17 @@ const Index = () => {
                       {event.location}, {event.city}
                     </div>
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center text-muted-foreground text-sm">
-                        <Calendar className="h-3 w-3 mr-1" />
-                        {new Date(event.date).toLocaleDateString()}
+                      <div className="flex items-center text-muted-foreground text-sm gap-3">
+                        <div className="flex items-center">
+                          <Calendar className="h-3 w-3 mr-1" />
+                          {new Date(event.date).toLocaleDateString()}
+                        </div>
+                        {'distance' in event && typeof event.distance === 'number' && (
+                          <div className="flex items-center">
+                            <MapPin className="h-3 w-3 mr-1" />
+                            {formatDistance(event.distance)}
+                          </div>
+                        )}
                       </div>
                       <div className="font-bold text-primary">
                         ${event.price}
