@@ -22,6 +22,7 @@ import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Guides from "./pages/Guides";
 import GuideDetail from "./pages/GuideDetail";
+import FatGuyBurgerGame from "./pages/FatGuyBurgerGame";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -67,7 +68,10 @@ const App = () => (
               {/* Guides Routes */}
               <Route path="/guides" element={<Guides />} />
               <Route path="/guides/:id" element={<GuideDetail />} />
-              
+
+              {/* Game Route */}
+              <Route path="/game" element={<FatGuyBurgerGame />} />
+
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
